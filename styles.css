@@ -1,0 +1,546 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lobster', sans-serif;
+    overflow-y: auto;  /* Дозволяє вертикальне прокручування */
+    overflow-x: hidden; /* Приховує горизонтальне прокручування */
+    background-color: #0a0a0a;
+    background: #000 url('path-to-your-black-hole-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #e0e0e0;
+    min-height: 100vh; /* Замість height: 100vh */
+    width: 100%; /* Замість width: -200vh */
+    display: block;
+    position: relative;
+}
+
+.bhole-container {
+    position: absolute;
+    top: 30%;
+    left: 37%;
+    transform: translate(-50%, -50%); /* Центруємо чорну діру */
+    z-index: -1; /* Чорна діра на фоні */
+}
+
+b {
+    width: 50vmin;  /* Ширина чорної діри */
+    height: 50vmin; /* Висота чорної діри */
+    box-shadow: 1vmin 0 3vmin 2vmin #f50, 
+             inset -1vmin 0 3vmin 4vmin #f80,
+             -4vmin 0 35vmin 0 #f60;
+    animation: bh 5s linear infinite;
+    border-radius: 50%; /* Кругла чорна діра */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Центруємо чорну діру */
+}
+
+b:before, b:after {
+    content: "";
+    background: white;
+    position: relative;
+    top: 6vmin;
+}
+
+b:before {
+    width: 3vmin;
+    height: 3vmin;
+    left: 40vmin;
+    box-shadow: yellow 0 0 2vmin 2vmin,
+                yellow 2vmin 4vmin 2vmin 0.5vmin;
+}
+
+b:after {
+    width: 38vmin;
+    height: 38vmin;
+    opacity: 0.03;
+    left: -14vmin;
+}
+
+@keyframes bh {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+
+/* Стиль для розділу "Про нас" */
+.about-section {
+    position: relative;
+    backdrop-filter: blur(10px);
+    z-index: 10; /* Вищий індекс для елементів поверх чорної діри */
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border-radius: 10px;
+}
+
+.about-box {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-box:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #111, #333);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    z-index: 10; /* Головне меню на передньому плані */
+    position: relative;
+}
+
+header .logo img {
+    width: 100px;
+}
+
+header nav ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+header nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.7rem;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #ffcc00;
+}
+/* Banner Section */
+.banner {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    background-size: cover;
+    background-position: center;
+    padding: 120px 20px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #ffcc00; /* Колір тексту */
+    text-shadow: 0 0 20px rgba(255, 204, 0, 1), 0 0 30px rgba(255, 204, 0, 0.8); /* Підсвічування тексту */
+}
+
+/* Підсвічування при наведенні */
+.banner:hover {
+    text-shadow: 0 0 25px rgba(255, 204, 0, 1), 0 0 35px rgba(255, 204, 0, 0.9); /* Підсвічування інтенсивніше */
+}
+
+.shop-section {
+    position: relative;
+    z-index: 10;
+    padding: 40px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);  /* Прозорий чорний фон */
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);  /* Додає ефект розмиття фону за блоком */
+}
+
+.product-list {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    background: linear-gradient(145deg, #222, #444);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.product-card img {
+    width: 200px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.product-card h3 {
+    margin: 15px 0;
+    font-size: 1.5rem;
+    color: #ffcc00;
+}
+
+.product-card p {
+    font-size: 1.2rem;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Модальні вікна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Встановлюємо модальні вікна поверх контенту */
+}
+/* Стиль для модального вікна товару */
+.modal-content {
+    background: #222;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    color: white;
+    width: 600px; /* Розмір модального вікна збільшений */
+    max-width: 90%;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Оформлення автора монети */
+.modal-author {
+    top: 20px;  /* Збільшити відстань від верху */
+    right: 40px;
+    font-size: 2rem;
+    color: #ffcc00;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 12px;  /* Додано більше простору для кращого вигляду */
+    border-radius: 8px;
+    z-index: 1100;  /* Збільшити порядок за допомогою z-index */
+}
+
+.modal-author p {
+    margin: 0;
+}
+
+.modal-author span {
+    font-weight: bold;
+}
+/* Деталі товару */
+.modal-details {
+    display: flex;
+    gap: 20px;
+}
+
+.modal-details img {
+    width: 300px; /* Оновлене зображення для більшого вигляду */
+    height: auto;
+    border-radius: 10px;
+}
+
+.modal-description {
+    flex-grow: 1;
+}
+
+.modal-description h3 {
+    font-size: 1.8rem;
+    color: #ffcc00;
+}
+
+.modal-description p {
+    font-size: 1.1rem;
+}
+
+/* Коментарі */
+.modal-comments {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.modal-comments h4 {
+    font-size: 1.3rem;
+    color: #ffcc00;
+}
+
+.modal-comments p {
+    font-size: 1rem;
+}
+
+/* Кнопка додавання в кошик */
+.modal-content button {
+    margin-top: 20px;
+    padding: 12px;
+    background: #ffcc00;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.modal-content button:hover {
+    background: #e0b500;
+}
+
+/* Кнопка закриття модального вікна */
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: white;
+}
+
+
+/* Стиль для кнопки кошика */
+.cart-btn {
+    font-size: 1.3rem;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    background: #111;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.cart-btn:hover {
+    background: #333;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Кнопка закриття кошика */
+.cart-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Стиль для модального вікна кошика */
+#cart-modal .modal-content {
+    width: 400px;
+    max-height: 80%;
+    overflow-y: auto;
+}
+
+/* Стиль для модального вікна кошика */
+#cart-modal .modal-content {
+    width: 400px;
+    max-height: 80%;
+    overflow-y: auto;
+    background: #222;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+#cart-items {
+    list-style-type: none;
+    padding: 0;
+}
+
+#cart-items li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #333;
+    border-radius: 8px;
+}
+
+#cart-items img {
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+button {
+    background-color: #ffcc00;
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e0b500;
+}
+/* Стиль для пошукової форми */
+.search-section {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.search-section input {
+    padding: 10px;
+    font-size: 1.2rem;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #222;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.search-section input:focus {
+    background-color: #333;
+}
+
+.search-container input::placeholder {
+    color: white;
+    opacity: 0.7;
+}
+
+.category-filters{
+    margin-bottom: 40px;
+}
+/* Стиль для кнопки видалення */
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: red;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.remove-btn:hover {
+    color: darkred;
+}
+
+/* Анімація видалення */
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.cart-item.removing {
+    opacity: 0;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Основні стилі для футера */
+#footer {
+    background: rgba(0, 0, 0, 0.7); /* Прозорий чорний фон */
+    backdrop-filter: blur(8px); /* Ефект скла */
+    padding: 15px 0;
+    text-align: center;
+    font-size: 14px;
+    color: white;
+    animation: fadeIn 1s ease-out;
+    width: 100%;
+    margin-top: auto; /* Автоматично опускає футер вниз */
+}
+
+/* Контейнер для контенту футера */
+.footer-content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Стилі для тексту */
+.footer-content p {
+    margin: 5px 15px;
+    color: #bbb;
+    white-space: nowrap; /* Запобігає зайвим переносам */
+}
+
+/* Стилі для посилань */
+.footer-content a {
+    color: #00BFFF; /* Неоновий блакитний */
+    text-decoration: none;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.footer-content a:hover {
+    color: #1E90FF;
+    text-shadow: 0 0 10px #1E90FF;
+}
+
+/* Адаптація для мобільних пристроїв */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+footer {
+    position: relative;
+    width: 100%;
+    height: 300px; /* Висоту можна змінити */
+    overflow: hidden;
+    background-color: black;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}

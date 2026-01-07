@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaAuction - Магазин Нумізматики</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="logo (2).png" alt="MegaAuction">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">Про нас</a></li>
+                <li><a href="#shop">Магазин</a></li>
+                <li><a href="#contact">Контакти</a></li>
+                <li><a href="#" class="cart-btn" onclick="openCart()">🛒 Кошик (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Чорна діра -->
+    <div class="bhole-container">
+        <b></b>
+    </div>
+    <!-- Banner Section -->
+    <section class="banner">
+        <h1>Ласкаво просимо до MegaAuction</h1>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-box">
+            <h2>Про нас</h2>
+            <p>MegaAuction – це унікальний інтернет-магазин рідкісних монет та банкнот. 
+            Приєднуйтесь до нас та знаходьте колекційні скарби!</p>
+        </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+        <h2>Наші товари</h2>
+                <!-- Форма пошуку -->
+        <div class="search-section">
+            <input type="text" id="search-input" placeholder="Пошук товарів..." oninput="searchProducts()">
+        </div>
+
+        <script>
+            // Функція для пошуку товарів
+            function searchProducts() {
+                const searchQuery = document.getElementById('search-input').value.toLowerCase();
+                const products = document.querySelectorAll('.product-card');
+
+                products.forEach(product => {
+                    const title = product.querySelector('h3').textContent.toLowerCase();
+                    if (title.includes(searchQuery)) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            }
+        </script>
+        <!-- Фільтри для категорій -->
+        <div class="category-filters">
+            <button onclick="filterCategory('all')">Усі</button>
+            <button onclick="filterCategory('coins')">Монети</button>
+            <button onclick="filterCategory('sets')">Набори</button>
+            <button onclick="filterCategory('rare')">Рідкісні колекції</button>
+        </div>
+        
+            <!-- Список товарів -->
+        <div class="product-list" id="product-list">
+            <!-- Товари зі списку -->
+            <div class="product-card coins" onclick="openModal('coin1', 'Срібна монета 19 ст.', '$250', 'coin1.jpg')">
+                <img src="sribna moneta 19st.jpeg" alt="Срібна монета 19 ст.">
+                <h3>Срібна монета 19 ст.</h3>
+                <p>$250</p>
+            </div>
+            <div class="product-card coins" onclick="openModal('coin2', 'Золота монета Риму', '$1200', 'coin2.jpg')">
+                <img src="Золота монета Риму.jpg" alt="Золота монета Риму">
+                <h3>Золота монета Риму</h3>
+                <p>$1200</p>
+            </div>
+            <div class="product-card sets" onclick="openModal('set1', 'Набір монет античного Риму', '$500', 'set1.jpg')">
+                <img src="Набір монет античного Риму.jpg" alt="Набір монет античного Риму">
+                <h3>Набір монет античного Риму</h3>
+                <p>$500</p>
+            </div>
+            <div class="product-card rare" onclick="openModal('rare1', 'Рідкісні монети середньовіччя', '$2000', 'rare1.jpg')">
+                <img src="Рідкісні монети середньовіччя.jpg" alt="Рідкісні монети середньовіччя">
+                <h3>Рідкісні монети середньовіччя</h3>
+                <p>$2000</p>
+            </div>
+            
+            <!-- Додаткові товари -->
+            <div class="product-card coins" onclick="openModal('coin3', 'Золота монета Франції', '$1500', 'coin3.jpg')">
+                <img src="Золота монета Франції.webp" alt="Золота монета Франції">
+                <h3>Золота монета Франції</h3>
+                <p>$1500</p>
+            </div>
+            <div class="product-card sets" onclick="openModal('set2', 'Набір монет Стародавньої Греції', '$800', 'set2.jpg')">
+                <img src="Набір монет Стародавньої Греції.webp" alt="Набір монет Стародавньої Греції">
+                <h3>Набір монет Стародавньої Греції</h3>
+                <p>$800</p>
+            </div>
+            <div class="product-card rare" onclick="openModal('rare2', 'Рідкісні монети Візантії', '$3000', 'rare2.jpg')">
+                <img src="Рідкісні монети Візантії.jpg" alt="Рідкісні монети Візантії">
+                <h3>Рідкісні монети Візантії</h3>
+                <p>$3000</p>
+            </div>
+            <div class="product-card coins" onclick="openModal('coin4', 'Срібна монета Англії', '$350', 'coin4.jpg')">
+                <img src="Срібна монета Англії.jpg" alt="Срібна монета Англії">
+                <h3>Срібна монета Англії</h3>
+                <p>$350</p>
+            </div>
+            
+            <!-- Додаємо ще більше товарів -->
+            <div class="product-card coins" onclick="openModal('coin5', 'Золота монета Китаю', '$2200', 'coin5.jpg')">
+                <img src="Золота монета Китаю.webp" alt="Золота монета Китаю">
+                <h3>Золота монета Китаю</h3>
+                <p>$2200</p>
+            </div>
+            <div class="product-card sets" onclick="openModal('set3', 'Набір монет середньовічної Європи', '$600', 'set3.jpg')">
+                <img src="Набір монет середньовічної Європи.jpg" alt="Набір монет середньовічної Європи">
+                <h3>Набір монет середньовічної Європи</h3>
+                <p>$600</p>
+            </div>
+            <div class="product-card rare" onclick="openModal('rare3', 'Рідкісні монети Китаю', '$3500', 'rare3.jpg')">
+                <img src="Рідкісні монети Китаю.jpg" alt="Рідкісні монети Китаю">
+                <h3>Рідкісні монети Китаю</h3>
+                <p>$3500</p>
+            </div>
+            <div class="product-card coins" onclick="openModal('coin6', 'Антична золота монета', '$2700', 'coin6.jpg')">
+                <img src="Антична золота монета.jpeg" alt="Антична золота монета">
+                <h3>Антична золота монета</h3>
+                <p>$2700</p>
+            </div>
+            <div class="product-card sets" onclick="openModal('set4', 'Набір монет Візантії', '$750', 'set4.jpg')">
+                <img src="Набір монет Візантії.jfif" alt="Набір монет Візантії">
+                <h3>Набір монет Візантії</h3>
+                <p>$750</p>
+            </div>
+            <div class="product-card rare" onclick="openModal('rare4', 'Рідкісні монети Остромадії', '$5000', 'rare4.jpg')">
+                <img src="Рідкісні монети Остромадії.jpg" alt="Рідкісні монети Остромадії">
+                <h3>Рідкісні монети Остромадії</h3>
+                <p>$5000</p>
+            </div>
+        </div>
+
+    </section>
+    
+    <script>
+        // Функція для фільтрації товарів за категоріями
+        function filterCategory(category) {
+            const products = document.querySelectorAll('.product-card');
+            products.forEach(product => {
+                if (category === 'all') {
+                    product.style.display = 'block';
+                } else if (product.classList.contains(category)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+    
+        // За замовчуванням показуємо всі товари
+        filterCategory('all');
+    </script>
+    
+        
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            
+            <!-- Автор монети -->
+            <div class="modal-author">
+                <p><strong>Автор монети:</strong> <span id="modal-author-name">Draco Numis</span></p>
+            </div>
+            
+            <!-- Зображення і опис товару -->
+            <div class="modal-details">
+                <img id="modal-image" src="" alt="">
+                <div class="modal-description">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-price"></p>
+                    <p id="modal-description"></p>
+                </div>
+            </div>
+            
+            <!-- Коментарі -->
+            <div class="modal-comments">
+                <h4>Коментарі:</h4>
+                <p><strong>Колекціонер 1:</strong> Чудова монета, додається в мою колекцію!</p>
+                <p><strong>Колекціонер 2:</strong> Один з найбільших скарбів мого архіву.</p>
+            </div>
+            
+            <!-- Кнопка додавання в кошик -->
+            <button onclick="addToCart()">Додати в кошик</button>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="cart-close-btn" onclick="closeCart()">&times;</span>
+            <h3>Ваш кошик</h3>
+            <ul id="cart-items"></ul>
+            <p id="cart-total">Загальна сума: $0</p>
+            <button onclick="checkout()">Оформити замовлення</button>
+        </div>
+    </div>
+    <footer>
+        <canvas id="scene"></canvas>
+        <div class="footer-content">
+            <p>© 2025 MegaAuction. Всі права захищені.</p>
+            <p>Адреса: вул. Біла, 2, Костопіль</p>
+            <p>Телефон: <a href="tel:+380163476700">+380 15 365 57 00</a></p>
+            <p>Email: <a href="mailto:info@megaauction.com">info@megaauction.com</a></p>
+        </div>
+    </footer>
+</body>
+</html>
